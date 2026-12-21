@@ -13,6 +13,9 @@ on:
   schedule:
     - cron: "0 7 * * 1"
 
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
   # Warnings are denied via the [lints] table in Cargo.toml, not RUSTFLAGS, so
@@ -89,7 +92,7 @@ jobs:
       # corrected -- otherwise `rust-version` silently becomes a claim nobody
       # checks.
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@1.88
+        uses: dtolnay/rust-toolchain@1.95
 
       - name: Cache cargo registry and build artifacts
         uses: Swatinem/rust-cache@v2
@@ -100,15 +103,21 @@ jobs:
   audit:
     name: Security audit
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      checks: write
-      issues: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Audit dependencies for RUSTSEC advisories
-        uses: rustsec/audit-check@v2
+      # Plain cargo-audit rather than rustsec/audit-check: on scheduled runs
+      # audit-check files an issue per advisory and reports success, so the
+      # weekly run stayed green while advisories piled up unread. A failed run
+      # is what the schedule exists to produce.
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@v2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          tool: cargo-audit
+
+      # Vulnerabilities fail by default. Unsound and yanked are denied too;
+      # unmaintained stays a warning, since there is often no replacement to
+      # move to and it says nothing about exploitability.
+      - name: Audit dependencies for RUSTSEC advisories
+        run: cargo audit --deny unsound --deny yanked

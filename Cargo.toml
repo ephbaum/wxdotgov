@@ -8,11 +8,16 @@ license = "MIT"
 readme = "README.md"
 keywords = ["weather", "forecast", "cli", "nws", "noaa"]
 categories = ["command-line-utilities"]
-# The floor is set by the `icu_*` crates that `url` -> `reqwest` pulls in, which
-# declare 1.88; clap and reqwest themselves only need 1.85. Verified by the MSRV
-# job in CI rather than by hand, so a dependency bump that raises the floor
-# fails the build instead of silently invalidating this number.
-rust-version = "1.88"
+# The floor is set by `parking_lot` 0.13 (via tokio 1.55), which declares 1.95.
+# A binary has no downstream crates to hold back, so this tracks what current
+# dependencies need rather than pinning old versions to keep an old floor.
+# Verified by the MSRV job in CI rather than by hand, so a dependency bump that
+# raises the floor fails the build instead of silently invalidating this number.
+rust-version = "1.95"
+# MSRV-aware resolution: `cargo update` prefers versions compatible with
+# `rust-version` instead of the newest, so a routine update does not raise the
+# floor by accident. Edition 2024 implies this; 2021 needs it spelled out.
+resolver = "3"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
