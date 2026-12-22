@@ -42,6 +42,41 @@ pub fn user_agent() -> String {
     }
 }
 
+/// Read an upstream base-URL override from the environment variable `var`.
+///
+/// Unset or blank means "use the built-in default", mirroring
+/// `WXDOTGOV_USER_AGENT`. These exist so the end-to-end tests in `tests/cli.rs`
+/// can point the compiled binary at local mock servers; they also let an
+/// operator target a self-hosted Nominatim or a caching proxy in front of the
+/// NWS API.
+pub fn base_url_override(var: &str) -> Result<Option<String>> {
+    parse_base_url(var, std::env::var(var).ok())
+}
+
+/// The pure half of [`base_url_override`], split out so it can be tested
+/// without mutating process-wide environment state.
+///
+/// The value is validated up front: a typo would otherwise surface as an opaque
+/// reqwest "builder error" with no mention of the variable responsible. A
+/// trailing slash is trimmed because callers append paths starting with `/`.
+fn parse_base_url(var: &str, raw: Option<String>) -> Result<Option<String>> {
+    let Some(raw) = raw else {
+        return Ok(None);
+    };
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Ok(None);
+    }
+
+    let url = reqwest::Url::parse(trimmed)
+        .with_context(|| format!("{var} is not a valid URL: '{trimmed}'"))?;
+    if !matches!(url.scheme(), "http" | "https") {
+        anyhow::bail!("{var} must be an http or https URL, got '{trimmed}'");
+    }
+
+    Ok(Some(trimmed.trim_end_matches('/').to_string()))
+}
+
 static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
 
 /// A process-wide HTTP client carrying the shared User-Agent and timeouts.
@@ -105,6 +140,35 @@ mod tests {
             !ua.contains("example.com"),
             "placeholder contact in UA: {ua}"
         );
+    }
+
+    #[test]
+    fn base_url_unset_or_blank_uses_default() {
+        assert_eq!(parse_base_url("V", None).unwrap(), None);
+        assert_eq!(parse_base_url("V", Some(String::new())).unwrap(), None);
+        assert_eq!(parse_base_url("V", Some("  ".into())).unwrap(), None);
+    }
+
+    #[test]
+    fn base_url_is_trimmed() {
+        assert_eq!(
+            parse_base_url("V", Some(" http://127.0.0.1:1234/ ".into())).unwrap(),
+            Some("http://127.0.0.1:1234".to_string())
+        );
+        assert_eq!(
+            parse_base_url("V", Some("https://example.org/nominatim".into())).unwrap(),
+            Some("https://example.org/nominatim".to_string())
+        );
+    }
+
+    #[test]
+    fn base_url_rejects_garbage_naming_the_variable() {
+        for bad in ["not a url", "ftp://example.org", "127.0.0.1:8080"] {
+            let err = parse_base_url("WXDOTGOV_NWS_URL", Some(bad.into()))
+                .expect_err(bad)
+                .to_string();
+            assert!(err.contains("WXDOTGOV_NWS_URL"), "{bad}: {err}");
+        }
     }
 
     #[test]

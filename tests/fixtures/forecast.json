@@ -1,0 +1,69 @@
+{
+  "@context": [
+    "https://geojson.org/geojson-ld/geojson-context.jsonld",
+    { "@version": "1.1", "wx": "https://api.weather.gov/ontology#", "geo": "http://www.opengis.net/ont/geosparql#", "unit": "http://codes.wmo.int/common/unit/", "@vocab": "https://api.weather.gov/ontology#" }
+  ],
+  "type": "Feature",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[-122.3549, 47.6187], [-122.3516, 47.5966], [-122.3189, 47.5988], [-122.3221, 47.6209], [-122.3549, 47.6187]]]
+  },
+  "properties": {
+    "units": "us",
+    "forecastGenerator": "BaselineForecastGenerator",
+    "generatedAt": "2026-12-22T19:04:12+00:00",
+    "updateTime": "2026-12-22T17:41:55+00:00",
+    "validTimes": "2026-12-22T11:00:00+00:00/P7DT14H",
+    "elevation": { "unitCode": "wmoUnit:m", "value": 41.148 },
+    "periods": [
+      {
+        "number": 1,
+        "name": "This Afternoon",
+        "startTime": "2026-12-22T11:00:00-08:00",
+        "endTime": "2026-12-22T18:00:00-08:00",
+        "isDaytime": true,
+        "temperature": 46,
+        "temperatureUnit": "F",
+        "temperatureTrend": null,
+        "probabilityOfPrecipitation": { "unitCode": "wmoUnit:percent", "value": 80 },
+        "windSpeed": "5 to 9 mph",
+        "windDirection": "S",
+        "icon": "https://api.weather.gov/icons/land/day/rain,80?size=medium",
+        "shortForecast": "Rain",
+        "detailedForecast": "Rain. Cloudy, with a high near 46. South wind 5 to 9 mph. Chance of precipitation is 80%."
+      },
+      {
+        "number": 2,
+        "name": "Tonight",
+        "startTime": "2026-12-22T18:00:00-08:00",
+        "endTime": "2026-12-23T06:00:00-08:00",
+        "isDaytime": false,
+        "temperature": 39,
+        "temperatureUnit": "F",
+        "temperatureTrend": null,
+        "probabilityOfPrecipitation": { "unitCode": "wmoUnit:percent", "value": 60 },
+        "windSpeed": "3 to 7 mph",
+        "windDirection": "SSW",
+        "icon": "https://api.weather.gov/icons/land/night/rain,60?size=medium",
+        "shortForecast": "Light Rain Likely",
+        "detailedForecast": "Rain likely. Mostly cloudy, with a low around 39. South southwest wind 3 to 7 mph. Chance of precipitation is 60%."
+      },
+      {
+        "number": 3,
+        "name": "Wednesday",
+        "startTime": "2026-12-23T06:00:00-08:00",
+        "endTime": "2026-12-23T18:00:00-08:00",
+        "isDaytime": true,
+        "temperature": 44,
+        "temperatureUnit": "F",
+        "temperatureTrend": null,
+        "probabilityOfPrecipitation": { "unitCode": "wmoUnit:percent", "value": 20 },
+        "windSpeed": "2 to 6 mph",
+        "windDirection": "N",
+        "icon": "https://api.weather.gov/icons/land/day/rain,20/bkn?size=medium",
+        "shortForecast": "Slight Chance Light Rain then Mostly Cloudy",
+        "detailedForecast": "A slight chance of rain before 10am. Mostly cloudy, with a high near 44. North wind 2 to 6 mph. Chance of precipitation is 20%."
+      }
+    ]
+  }
+}

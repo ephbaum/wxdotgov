@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://geojson.org/geojson-ld/geojson-context.jsonld",
+    {
+      "@version": "1.1",
+      "wx": "https://api.weather.gov/ontology#",
+      "s": "https://schema.org/",
+      "geo": "http://www.opengis.net/ont/geosparql#",
+      "unit": "http://codes.wmo.int/common/unit/",
+      "@vocab": "https://api.weather.gov/ontology#"
+    }
+  ],
+  "id": "{{NWS}}/points/47.6101,-122.3421",
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [-122.3421, 47.6101]
+  },
+  "properties": {
+    "@id": "{{NWS}}/points/47.6101,-122.3421",
+    "@type": "wx:Point",
+    "cwa": "SEW",
+    "forecastOffice": "{{NWS}}/offices/SEW",
+    "gridId": "SEW",
+    "gridX": 125,
+    "gridY": 68,
+    "forecast": "{{NWS}}/gridpoints/SEW/125,68/forecast",
+    "forecastHourly": "{{NWS}}/gridpoints/SEW/125,68/forecast/hourly",
+    "forecastGridData": "{{NWS}}/gridpoints/SEW/125,68",
+    "observationStations": "{{NWS}}/gridpoints/SEW/125,68/stations",
+    "relativeLocation": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.3328, 47.6062]
+      },
+      "properties": {
+        "city": "Seattle",
+        "state": "WA",
+        "distance": { "unitCode": "wmoUnit:m", "value": 822.4 },
+        "bearing": { "unitCode": "wmoUnit:degree_(angle)", "value": 302 }
+      }
+    },
+    "forecastZone": "{{NWS}}/zones/forecast/WAZ558",
+    "county": "{{NWS}}/zones/county/WAC033",
+    "fireWeatherZone": "{{NWS}}/zones/fire/WAZ654",
+    "timeZone": "America/Los_Angeles",
+    "radarStation": "KATX"
+  }
+}

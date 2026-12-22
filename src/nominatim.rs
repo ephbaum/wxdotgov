@@ -43,12 +43,17 @@ pub struct NominatimLocation {
     pub display_name: String,
 }
 
+/// Default Nominatim instance: the public OpenStreetMap service.
+pub const DEFAULT_BASE_URL: &str = "https://nominatim.openstreetmap.org";
+
+/// Environment variable overriding [`DEFAULT_BASE_URL`] for the binary.
+pub const BASE_URL_ENV: &str = "WXDOTGOV_NOMINATIM_URL";
+
 pub async fn get_lat_lon(
     input: LocationInput,
     base_url: Option<&str>,
 ) -> Result<NominatimLocation> {
-    let default_base_url = "https://nominatim.openstreetmap.org";
-    let base_url = base_url.unwrap_or(default_base_url);
+    let base_url = base_url.unwrap_or(DEFAULT_BASE_URL);
     let client = http::client()?;
 
     let query = match input {
