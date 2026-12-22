@@ -25,6 +25,12 @@ Slated to become 0.1.0, the first release.
 - A weekly scheduled CI run, so a newly published RUSTSEC advisory is caught
   during quiet weeks rather than waiting for the next commit.
 - Dependabot coverage for cargo and github-actions (#28).
+- End-to-end tests in `tests/cli.rs` that run the built binary against local
+  mock Nominatim and NWS servers serving recorded-shape responses. They pin
+  the stdout/stderr split, exit codes (0, 1 on failure, 2 on usage errors),
+  hourly selection, and `--limit` truncation (#45).
+- `WXDOTGOV_NOMINATIM_URL` and `WXDOTGOV_NWS_URL` to override the upstream
+  base URLs; malformed values are rejected up front, naming the variable (#45).
 
 ### Changed
 

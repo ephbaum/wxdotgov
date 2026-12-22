@@ -95,6 +95,12 @@ pub struct HourlyPeriod {
 
 pub const DEFAULT_BASE_URL: &str = "https://api.weather.gov";
 
+/// Environment variable overriding [`DEFAULT_BASE_URL`] for the binary.
+///
+/// Only the `/points` request uses it. The forecast URLs are absolute and come
+/// back in the `/points` response, so they follow whatever server answered it.
+pub const BASE_URL_ENV: &str = "WXDOTGOV_NWS_URL";
+
 /// GET `url` and deserialize the GeoJSON body into `T`.
 ///
 /// The three endpoints below are the same request shape differing only in the

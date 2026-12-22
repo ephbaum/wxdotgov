@@ -105,6 +105,15 @@ wxdotgov --zip 98101 > today.txt   # today.txt holds only the forecast
   default identifies the crate, its version, and this repository. Both the NWS
   API and Nominatim require an identifying User-Agent with usable contact
   details, so set this to your own contact if you run a fork.
+- `WXDOTGOV_NOMINATIM_URL`: base URL of the geocoding service, default
+  `https://nominatim.openstreetmap.org`. Useful for a self-hosted Nominatim.
+- `WXDOTGOV_NWS_URL`: base URL for the NWS `/points` lookup, default
+  `https://api.weather.gov`. The forecast URLs are taken from that response,
+  so they follow whichever server answered it.
+
+Unset or blank values fall back to the default; a value that is not an
+`http`/`https` URL is rejected before any request is made. The end-to-end
+tests use the two URL overrides to point the binary at local mock servers.
 
 ## Error Handling
 
@@ -124,10 +133,13 @@ The application handles:
 ## Development
 
 The test suite is fully offline — it mocks both upstream APIs, so it runs
-without network access and never calls the live services.
+without network access and never calls the live services. Unit tests in
+`src/tests/` drive the library code in-process; `tests/cli.rs` runs the built
+binary against local mock servers and asserts on exit status and on which of
+stdout and stderr each line lands on.
 
 ```bash
-cargo test                  # 44 tests, no network required
+cargo test                  # no network required
 cargo clippy --all-targets  # warnings are denied
 cargo fmt --all -- --check  # formatting is enforced
 cargo audit                 # RUSTSEC advisories

@@ -142,17 +142,22 @@ async fn main() -> Result<()> {
     // Build the location input.
     let location_input = build_location_input(args.zip, args.city, args.state)?;
 
+    // Resolved before any request so a malformed override fails fast, naming
+    // the variable, rather than after the first upstream round trip.
+    let nominatim_url = http::base_url_override(nominatim::BASE_URL_ENV)?;
+    let nws_url = http::base_url_override(weatherdotgov::BASE_URL_ENV)?;
+
     // Step 1: Geocode with Nominatim.
     //
     // Progress lines go to stderr so stdout carries only the forecast: piping
     // this to a file previously interleaved a resolved place name and a raw
     // API URL above the output. The `--state` warning below already used
     // stderr, so the two streams were being mixed inconsistently.
-    let location = get_lat_lon(location_input, None).await?;
+    let location = get_lat_lon(location_input, nominatim_url.as_deref()).await?;
     eprintln!("Location found: {}", location.display_name);
 
     // Step 2: Get points data from Weather.gov.
-    let points_resp = get_weather_point(&location.lat, &location.lon, None).await?;
+    let points_resp = get_weather_point(&location.lat, &location.lon, nws_url.as_deref()).await?;
 
     // Select the forecast URL based on the chosen forecast type.
     let forecast_url = match args.forecast_type {
