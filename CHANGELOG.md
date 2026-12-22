@@ -18,7 +18,7 @@ Slated to become 0.1.0, the first release.
 - Package metadata in `Cargo.toml` — `description`, `license`, `repository`,
   `readme`, `keywords`, and `categories`. The description is what `--help` now
   prints as its summary line; before this it printed none.
-- A declared MSRV (`rust-version = "1.88"`), checked by a dedicated CI job so a
+- A declared MSRV (`rust-version = "1.95"`), checked by a dedicated CI job so a
   dependency bump that raises the floor fails the build.
 - `--limit` / `-n` to cap how many forecast periods are printed, defaulting to
   24, with a note reporting how many were withheld (#33).
@@ -60,7 +60,10 @@ Slated to become 0.1.0, the first release.
   request surfaced as a misleading JSON parse error (#25).
 - ZIP+4 input was documented but never parsed (#29).
 - `--state` was silently ignored when `--zip` was given; it now warns (#29).
-- Cleared 7 RustSec advisories in transitive dependencies (#22).
+- Cleared 7 RustSec advisories in transitive dependencies (#22), and a further
+  17 that accumulated while the scheduled audit reported success (#50, #53–#68).
+- The scheduled audit filed an issue per advisory and passed; it now fails the
+  run, so a new advisory produces a red build rather than an unread issue.
 - CI had never actually run: the workflow never triggered on push and used
   archived actions (#27).
 - Two tests described as mocked were calling the live api.weather.gov (#21),

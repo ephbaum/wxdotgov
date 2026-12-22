@@ -20,7 +20,7 @@ A command-line weather application written in Rust that fetches weather forecast
 
 ## Installation
 
-Requires Rust 1.88 or newer (see `rust-version` in `Cargo.toml`; CI verifies
+Requires Rust 1.95 or newer (see `rust-version` in `Cargo.toml`; CI verifies
 it on every run). Then:
 
 ```bash

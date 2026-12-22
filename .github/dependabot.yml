@@ -30,6 +30,12 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "ci"
+    # dtolnay/rust-toolchain refs are toolchain selectors, not action versions:
+    # `@stable` tracks itself and the numbered ref is the MSRV pin, which must move only
+    # with `rust-version` in Cargo.toml. Letting Dependabot bump it (see #47)
+    # silently turns the MSRV job into a second stable job.
+    ignore:
+      - dependency-name: "dtolnay/rust-toolchain"
     groups:
       actions-minor-patch:
         patterns:
