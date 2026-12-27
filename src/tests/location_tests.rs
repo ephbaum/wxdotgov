@@ -69,6 +69,30 @@ mod tests {
     }
 
     #[test]
+    fn city_accepts_full_names_and_normalizes_state_codes() {
+        for (state, code) in [
+            (" wa ", "WA"),
+            ("Washington", "WA"),
+            ("new york", "NY"),
+            ("District of Columbia", "DC"),
+            ("Puerto Rico", "PR"),
+            ("U.S. Virgin Islands", "VI"),
+        ] {
+            assert_eq!(
+                build_location_input(None, Some("City".into()), Some(state.into())).unwrap(),
+                LocationInput::CityWithState("City".into(), code.into())
+            );
+        }
+    }
+
+    #[test]
+    fn city_rejects_unknown_states() {
+        for bad in ["Bananas", "ZZ", "   "] {
+            assert!(build_location_input(None, Some("City".into()), Some(bad.into())).is_err());
+        }
+    }
+
+    #[test]
     fn zip_takes_precedence_and_ignores_state() {
         // --state alongside --zip is ignored (now with a warning on stderr);
         // this pins the resulting query so the ZIP path cannot silently start

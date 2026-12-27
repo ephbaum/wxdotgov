@@ -54,6 +54,9 @@ Slated to become 0.1.0, the first release.
 
 ### Fixed
 
+- Reject unknown `--state` values with `--city` before geocoding, and normalize
+  full names and abbreviations to postal codes (#44).
+
 - `--forecast-type hourly` failed against the live API because `HourlyPeriod`
   was missing its camelCase serde renames. The default detailed forecast was
   unaffected (#19).

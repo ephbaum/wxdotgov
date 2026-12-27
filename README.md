@@ -69,7 +69,7 @@ wxdotgov --zip 98101 --forecast-type hourly --limit 0
 
 - `-z, --zip <ZIP>`: ZIP code in the U.S. (`12345` or `12345-6789`). Ignores `--state`.
 - `-c, --city <CITY>`: City name
-- `-s, --state <STATE>`: State abbreviation (e.g., CA)
+- `-s, --state <STATE>`: US state, DC or territory name or abbreviation (e.g., California or CA). With `--city`, unknown values are rejected before looking up the location.
 - `--pretty`: Enable pretty output with colors and formatting
 - `--forecast-type <TYPE>`: Type of forecast to display [possible values: detailed, hourly]
 - `-n, --limit <N>`: Maximum number of forecast periods to print [default: 24].
