@@ -27,6 +27,7 @@ use clap::{Parser, ValueEnum};
 mod http;
 mod nominatim;
 mod render;
+mod state;
 mod weatherdotgov;
 
 use crate::nominatim::get_lat_lon;
@@ -84,7 +85,7 @@ fn build_location_input(
             parse_zip(&zip)
         }
         (None, Some(city)) => Ok(match state {
-            Some(state) => LocationInput::CityWithState(city, state),
+            Some(state) => LocationInput::CityWithState(city, state::parse(&state)?.into()),
             None => LocationInput::City(city),
         }),
         (None, None) => unreachable!("clap's required ArgGroup guarantees zip or city"),
@@ -111,7 +112,7 @@ struct Args {
     #[arg(short, long, group = "location")]
     city: Option<String>,
 
-    /// State abbreviation (e.g., CA)
+    /// US state or territory name or abbreviation (e.g., California or CA)
     #[arg(short, long)]
     state: Option<String>,
 

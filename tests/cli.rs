@@ -426,6 +426,21 @@ fn nws_forecast_server_error_exits_non_zero() {
 }
 
 #[test]
+fn invalid_state_fails_without_any_network_request() {
+    let mut up = Upstreams::new();
+    let nominatim = untouched(&mut up.nominatim);
+    let nws = untouched(&mut up.nws);
+
+    let output = up.run(&["--city", "Seattle", "--state", "Bananas"]);
+
+    assert_exit(&output, EXIT_ERROR);
+    nominatim.assert();
+    nws.assert();
+    assert!(output.stdout.is_empty(), "stdout: {}", stdout(&output));
+    assert!(stderr(&output).contains("'Bananas' is not a valid US state"));
+}
+
+#[test]
 fn invalid_zip_fails_without_any_network_request() {
     let mut up = Upstreams::new();
     let nominatim = untouched(&mut up.nominatim);
